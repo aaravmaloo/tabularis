@@ -90,7 +90,7 @@ dialog is open, resolves the request with `false`.
 
 ## Declarative decorations (API 0.4.3)
 
-Decoration providers declared in `manifest.ui_extensions` (starting with `explorer.table.decoration`) load in a hidden sandboxed iframe (`mode=decoration`, `sandbox="allow-scripts"`, no DOM access to the host). The host batches uncached table items into a single `decoration.resolve` `MessagePort` call per provider with a 1.5s timeout, caches results by connection/driver/database/schema/table/comment, sanitizes and bounds plain strings (`secondaryText`, `badge`, `tooltip`), and renders them with host components. Failing or timed-out providers fall back to undecorated items.
+Decoration providers declared in `manifest.ui_extensions` (`explorer.table.decoration`, `explorer.column.decoration`, `data-grid.column-header.decoration`) load in a hidden sandboxed iframe (`mode=decoration`, `sandbox="allow-scripts"`, no DOM access to the host). The host batches uncached items into a single `decoration.resolve` `MessagePort` call per provider with a 1.5s timeout, caches results by scope and item metadata, sanitizes and bounds plain strings (`secondaryText`, `badge`, `tooltip`), and renders them with host components. Failing or timed-out providers fall back to undecorated items.
 
 ## Plugin migration
 
